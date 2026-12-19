@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Turbo Tails • Sunbeam Bay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ff5a16' d='M2 1L16 8H24L38 1L36 29L20 39L4 29Z'/%3E%3Cpath fill='white' d='M4 24L20 32L36 24V29L20 39L4 29Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="spray" viewBox="0 0 28 28"><g transform="rotate(22 12 14)"><rect x="5" y="10" width="14" height="16" rx="3"/><path d="M7 10Q8 4 12 4T17 10M11 4V1h3v3M6 15h12M6 22h12"/><path d="M20 1h3m-2 4 3 1"/></g></symbol>
+  <symbol id="volume" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor" stroke="none"/><path d="M15 8q4 4 0 8M18 4q8 8 0 16"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor" stroke="none"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
+  <symbol id="keys" viewBox="0 0 30 24"><rect x="1.6" y="4" width="26.8" height="16" rx="3"/><path d="M6 9h.01M10.5 9h.01M15 9h.01M19.5 9h.01M24 9h.01M6 13h.01M10.5 13h.01M15 13h.01M19.5 13h.01M24 13h.01M10.5 16.5h9"/></symbol>
+  <symbol id="flag" viewBox="0 0 30 24"><path d="M4 22 8 2"/><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M8 2h20l-3 15H5z M8 2h5l-1 5H7z M17 7l1-5h5l-1 5z M11 12l1-5h5l-1 5z M21 12l1-5h5l-1 5z M6 12h5l-1 5H5z M16 12h5l-1 5h-5z"/></symbol>
+  <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="5"/></symbol>
+  <symbol id="closeIcon" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="enterIcon" viewBox="0 0 24 24"><path d="M21 6v8H4m6-6-6 6 6 6"/></symbol>
+  <symbol id="boost" viewBox="0 0 48 48"><path fill="#ff8a05" stroke="#8d3100" stroke-width="3" d="m7 20 20-17 15 17v10L26 16 7 30z"/><path fill="#ffe713" stroke="#8d3100" stroke-width="3" d="m5 36 20-17 15 17v9L24 33 5 45z"/></symbol>
+  <symbol id="rocket" viewBox="0 0 48 48"><g transform="rotate(42 24 24)" stroke="#5e1639"><path fill="#ffbe00" d="m16 31 8 15 8-15"/><path fill="#ff3554" d="m8 38 4-13 12-7 12 7 4 13-16-6z"/><path fill="#fff4e3" d="M16 34Q11 11 24 2q13 9 8 32z"/><path fill="#ff3554" d="M16 14q2-8 8-12 6 4 8 12Z"/><circle cx="24" cy="22" r="5" fill="#1acdf9"/></g></symbol>
+  <symbol id="shield" viewBox="0 0 48 48"><path fill="#28dcff" stroke="#123aaf" d="M24 3 43 10Q43 36 24 45 5 36 5 10z"/><path fill="#337bff" stroke="white" d="M24 9 37 14Q37 31 24 38 11 31 11 14Z"/><path fill="white" stroke="none" d="m24 9 13 5q0 17-13 24z"/></symbol>
+  <symbol id="slick" viewBox="0 0 48 48"><path fill="#8f4aff" stroke="#36105d" d="M24 2C19 14 7 22 7 30a17 15 0 0 0 34 0C41 22 29 14 24 2Z"/><path stroke="#fdf5ff" d="M14 30q0-4 5-9"/><path stroke="#271048" d="m23 28 4 3m9-3-4 3"/></symbol>
+</svg>
+<main id="app">
+  <canvas id="view" aria-label="Sunbeam Bay kart circuit"></canvas>
+  <div id="speedLines"></div>
+  <div id="home" hidden>
+    <div id="menu">
+      <h1 aria-label="Turbo Tails"><canvas id="logo" width="1560" height="870"></canvas></h1>
+      <div class="course"><svg><use href="#flag"/></svg>Sunbeam Bay <span></span> 3 laps</div>
+      <button class="primary" id="start"><span class="play"></span>Start race<kbd><svg><use href="#enterIcon"/></svg></kbd></button>
+      <button class="secondary" id="openStudio"><svg><use href="#spray"/></svg>Kart studio<kbd>G</kbd></button>
+      <div class="choices">
+        <div class="pill mode">
+          <button id="easier" aria-label="Previous difficulty"><svg><use href="#left"/></svg></button>
+          <button id="level" title="Change difficulty">Rookie</button>
+          <button id="harder" aria-label="Next difficulty"><svg><use href="#right"/></svg></button>
+        </div>
+        <button class="pill" id="controls"><svg><use href="#keys"/></svg>Controls</button>
+      </div>
+    </div>
+    <button id="openLab">🧪 Chaos Lab <kbd>L</kbd><i class="starCoin">★</i><span id="bank"></span></button>
+    <div id="driver">
+      <button id="prev" aria-label="Previous racer"><svg><use href="#left"/></svg></button>
+      <div><strong id="name">Pip</strong><div id="dots"></div></div>
+      <button id="next" aria-label="Next racer"><svg><use href="#right"/></svg></button>
+    </div>
+  </div>
+  <nav id="tools" hidden>
+    <button id="sound" class="round" title="Toggle sound (M)" aria-label="Mute"><svg><use href="#volume"/></svg></button>
+    <button id="full" class="round" title="Full screen (F)" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+  </nav>
+  <div id="hud" hidden>
+    <div id="chat"></div><div id="ability"></div><div id="effects"></div><div id="drama" hidden>DIRECTED BY YOUR BAD DECISIONS</div>
+    <div id="ranking"><b id="position">6</b><small id="ordinal">th</small><span>/6</span></div>
+    <div id="counter" class="pill"><i></i><span id="coins">00</span></div>
+    <div id="haul"></div><div id="timing">
+      <div class="pill"><svg><use href="#flag"/></svg><span>Lap</span> <b id="lap">1/3</b></div>
+      <button class="round" id="pause" aria-label="Pause" title="Pause (Esc)"><svg><use href="#pauseIcon"/></svg></button>
+      <div id="time">0:00.00</div>
+    </div>
+    <div id="power" hidden><div><svg><use href="#boost"/></svg><span id="powerGlyph"></span></div><strong id="powerName"></strong><kbd>Space</kbd></div>
+    <canvas id="map" width="460" height="460"></canvas>
+    <div id="speed"><div><b id="km">0</b><small>km/h</small></div><div id="boostBar"></div></div>
+    <div id="draft" hidden><b>Slipstream</b><i></i></div><div id="notice"></div><div id="alert" hidden>Rocket incoming!</div>
+    <div id="hint" hidden><kbd>↑</kbd> Accelerate <kbd>T</kbd> <span id="gasHint">Auto gas</span> <kbd>←</kbd><kbd>→</kbd> Steer <kbd>Shift</kbd> Drift <kbd>Space</kbd> Item</div>
+  </div>
+  <div id="shade" hidden>
+    <section class="dialog" id="how" hidden>
+      <button class="round close" aria-label="Close" id="close"><svg><use href="#closeIcon"/></svg></button>
+      <h2>Controls</h2>
+      <div class="tuning">
+        <button id="feel">Steering<b id="feelValue"></b></button>
+        <button id="auto">Auto gas · T<b id="autoValue"></b></button>
+        <button id="steady">Steady cam<b id="steadyValue"></b></button>
+      </div>
+      <div class="instructions">
+        <div><span>Accelerate</span><kbd>↑</kbd> or <kbd>W</kbd></div>
+        <div><span>Brake / Reverse</span><kbd>↓</kbd> or <kbd>S</kbd></div>
+        <div><span>Steer</span><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd></div>
+        <div><span>Drift / Trick</span><kbd>Shift</kbd> or <kbd>Z</kbd></div>
+        <div><span>Use item</span><kbd>Space</kbd> or <kbd>E</kbd></div>
+        <div><span>Honk</span><kbd>H</kbd> or <kbd>C</kbd></div><div><span>Trait · once per lap</span><kbd>X</kbd></div>
+        <div><span>Look back</span><kbd>V</kbd></div>
+        <div><span>Pause</span><kbd>Esc</kbd> or <kbd>P</kbd></div>
+        <div><span>Sound / Full screen</span><kbd>M</kbd><kbd>F</kbd></div>
+      </div>
+      <p>Press gas on 2 for a quick start. Hold drift through a turn and release at sparks. Tap drift in the air for a trick. Hold the horn for Honk Boost in Chaos Lab. Steady cam removes shake, tilt and slow motion.</p>
+      <div class="items">
+        <div><svg><use href="#boost"/></svg>Turbo</div><div><svg><use href="#rocket"/></svg>Homing rocket</div>
+        <div><svg><use href="#shield"/></svg>Shield</div><div><svg><use href="#slick"/></svg>Oil slick</div>
+      </div>
+      <button class="primary" id="gotIt">Got it</button>
+    </section>
+    <section class="dialog" id="break" hidden>
+      <h2>Paused</h2>
+      <button class="primary" id="resume">Resume</button>
+      <button class="secondary" id="restart">Restart race</button>
+      <button class="secondary" id="pauseHow">Controls</button>
+      <button class="secondary" id="quit">Main menu</button>
+    </section>
+    <section class="dialog" id="results" hidden>
+      <h2 id="resultTitle"></h2>
+      <div id="record"></div>
+      <button id="earnings"></button><div id="table"></div>
+      <div id="lapTimes"></div>
+      <div class="actions"><button class="secondary" id="exit">Main menu</button><button class="primary" id="again">Race again</button></div>
+    </section>
+  </div>
+  <section id="studio" hidden aria-label="Kart Studio"></section>
+  <div id="splash"><b>Turbo Tails</b><span>Loading Sunbeam Bay…</span></div>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="track.js"></script>
+<script src="lab.js"></script>
+<script src="chaos-items.js"></script>
+<script src="race.js"></script>
+<script src="audio.js"></script>
+<script src="karts.js"></script>
+<script src="environments.js"></script>
+<script src="ocean.js"></script>
+<script src="scenery.js"></script>
+<script src="surface.js"></script>
+<script src="circuit.js"></script>
+<script src="art.js"></script>
+<script src="mediums.js"></script>
+<script src="chaos-island.js"></script>
+<script src="chaos-karts.js"></script>
+<script src="studio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
